@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Ridgeline Schools Weather Network — Network Health Report</title>
+  <style>
+    @page {
+      size: letter;
+      margin: 0.42in 0.45in;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: #1e293b;
+      background: #ffffff;
+      margin: 0 auto;
+      max-width: 7.6in;
+      font-size: 9.2pt;
+      line-height: 1.35;
+    }
+    .page {
+      padding: 4px 0;
+    }
+    .page-break {
+      page-break-after: always;
+      break-after: page;
+    }
+    header {
+      border-bottom: 2px solid #0f172a;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    h1 { font-size: 14.5pt; margin: 0; color: #0f172a; }
+    .subtitle { font-size: 8.5pt; color: #475569; }
+    h2 {
+      font-size: 10.5pt;
+      color: #0f172a;
+      border-left: 3px solid #2563eb;
+      padding-left: 6px;
+      margin: 10px 0 5px 0;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .kpi {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      padding: 6px 8px;
+    }
+    .kpi .label { font-size: 7.5pt; text-transform: uppercase; color: #64748b; letter-spacing: 0.03em; }
+    .kpi .value { font-size: 12pt; font-weight: 700; color: #0f172a; margin-top: 2px; }
+    .kpi .sub { font-size: 7.5pt; color: #475569; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 5px 0 8px 0;
+      font-size: 8.2pt;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 3.5px 5px;
+      text-align: left;
+    }
+    th {
+      background: #f1f5f9;
+      font-weight: 600;
+      color: #0f172a;
+    }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    .badge {
+      display: inline-block;
+      padding: 1px 4px;
+      border-radius: 3px;
+      font-size: 7.4pt;
+      font-weight: 600;
+    }
+    .ok { background: #dcfce7; color: #166534; }
+    .warn { background: #fef9c3; color: #854d0e; }
+    .crit { background: #fee2e2; color: #991b1b; }
+    ul { margin: 4px 0 8px 16px; padding: 0; }
+    li { margin-bottom: 3px; }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .box {
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      padding: 6px 8px;
+      background: #f8fafc;
+    }
+    .box h3 {
+      margin: 0 0 4px 0;
+      font-size: 9pt;
+      color: #0f172a;
+    }
+    footer {
+      margin-top: 8px;
+      border-top: 1px solid #cbd5e1;
+      padding-top: 4px;
+      font-size: 7.6pt;
+      color: #64748b;
+      display: flex;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+  <section class="page page-break">
+    <header>
+      <div>
+        <h1>Ridgeline Schools Weather Network — Health &amp; QC Report</h1>
+        <div class="subtitle">Window: 2025-03-01 00:00 to 2025-04-11 23:50 UTC (6,048 × 10-min expected intervals) | 8 Colorado Front Range Stations</div>
+      </div>
+      <div class="subtitle">Page 1 of 2</div>
+    </header>
+
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="label">Observations Ingested</div>
+        <div class="value">48,314</div>
+        <div class="sub">0 parse errors across S01–S08</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Consolidated Flags</div>
+        <div class="value">522</div>
+        <div class="sub">71 Critical · 51 Warning · 400 Info</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Structural / Metadata</div>
+        <div class="value">25 + 1</div>
+        <div class="sub">S06 +6h, S08 dedup, S05 GPS fix</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Validation Suite</div>
+        <div class="value">28 / 28 PASS</div>
+        <div class="sub">Deterministic; workspace untouched</div>
+      </div>
+    </div>
+
+    <h2>1. Per-Station Quality Scorecard &amp; Valid Retention</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Station</th>
+          <th class="num">Elev (m)</th>
+          <th class="num">Raw Rows</th>
+          <th class="num">Norm Rows</th>
+          <th class="num">Comp %</th>
+          <th class="num">Temp Valid</th>
+          <th class="num">RH Valid</th>
+          <th class="num">Pres Valid</th>
+          <th class="num">Wind Valid</th>
+          <th class="num">Rain Valid</th>
+          <th class="num">GHI Valid</th>
+          <th class="num">Crit</th>
+          <th class="num">Struct</th>
+          <th>Health Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>S01</strong> Saddle Ridge Hut</td><td class="num">2,913</td><td class="num">6,048</td><td class="num">6,048</td><td class="num">100.00%</td><td class="num">6,048</td><td class="num">6,048</td><td class="num">6,048</td><td class="num">6,048</td><td class="num">6,048</td><td class="num">6,048</td><td class="num">0</td><td class="num">0</td><td><span class="badge ok">CLEAN</span></td></tr>
+        <tr><td><strong>S02</strong> North Mesa School</td><td class="num">1,623</td><td class="num">6,048</td><td class="num">6,048</td><td class="num">100.00%</td><td class="num">6,048</td><td class="num">6,048</td><td class="num">2,984</td><td class="num">6,048</td><td class="num">6,048</td><td class="num">6,048</td><td class="num">2</td><td class="num">0</td><td><span class="badge crit">PRES OFFSET</span></td></tr>
+        <tr><td><strong>S03</strong> Valley Library</td><td class="num">1,523</td><td class="num">6,048</td><td class="num">6,048</td><td class="num">100.00%</td><td class="num">5,563</td><td class="num">6,048</td><td class="num">6,048</td><td class="num">6,048</td><td class="num">6,048</td><td class="num">6,048</td><td class="num">10</td><td class="num">0</td><td><span class="badge crit">TEMP SPIKE/FLAT</span></td></tr>
+        <tr><td><strong>S04</strong> Foothills Garden</td><td class="num">1,763</td><td class="num">6,048</td><td class="num">6,048</td><td class="num">100.00%</td><td class="num">5,768</td><td class="num">6,048</td><td class="num">6,048</td><td class="num">6,048</td><td class="num">5,372</td><td class="num">6,048</td><td class="num">3</td><td class="num">0</td><td><span class="badge crit">RAIN/HEAT BIAS</span></td></tr>
+        <tr><td><strong>S05</strong> Eastside Rec Centre</td><td class="num">1,644</td><td class="num">6,048</td><td class="num">6,048</td><td class="num">100.00%</td><td class="num">6,048</td><td class="num">5,543</td><td class="num">6,048</td><td class="num">6,048</td><td class="num">6,048</td><td class="num">6,048</td><td class="num">31</td><td class="num">1</td><td><span class="badge crit">RH STUCK + GPS</span></td></tr>
+        <tr><td><strong>S06</strong> South Hills Fire</td><td class="num">1,891</td><td class="num">6,048</td><td class="num">6,048</td><td class="num">100.00%</td><td class="num">6,048</td><td class="num">6,048</td><td class="num">6,048</td><td class="num">6,048</td><td class="num">6,048</td><td class="num">6,048</td><td class="num">0</td><td class="num">22</td><td><span class="badge warn">+6H UTC RECOVERED</span></td></tr>
+        <tr><td><strong>S07</strong> Riverbend Farm</td><td class="num">1,525</td><td class="num">6,048</td><td class="num">6,048</td><td class="num">100.00%</td><td class="num">6,048</td><td class="num">6,048</td><td class="num">6,048</td><td class="num">3,711</td><td class="num">6,048</td><td class="num">6,048</td><td class="num">1</td><td class="num">0</td><td><span class="badge crit">WIND SCALING</span></td></tr>
+        <tr><td><strong>S08</strong> Plains Grange Hall</td><td class="num">1,437</td><td class="num">5,978</td><td class="num">5,834</td><td class="num">96.46%</td><td class="num">5,834</td><td class="num">5,834</td><td class="num">5,834</td><td class="num">5,834</td><td class="num">5,834</td><td class="num">5,834</td><td class="num">0</td><td class="num">3</td><td><span class="badge warn">DEDUP + 35.7H GAP</span></td></tr>
+      </tbody>
+    </table>
+
+    <h2>2. Conservative QC Philosophy: Normalized vs. Preserved</h2>
+    <div class="two-col">
+      <div class="box">
+        <h3>Applied Structural &amp; Metadata Fixes (<code>corrected_data/</code>)</h3>
+        <ul>
+          <li><strong>S06 (+6h Clock Shift):</strong> Verified via NMEA GPS offset (-21,599 s) and peer GHI correlation improvement (-0.114 to +0.985). Shifted 2,639 post-reboot rows (idx 3409..6047) to UTC; raw indices &amp; timestamps preserved in <code>flags.csv</code>.</li>
+          <li><strong>S08 (Exact Deduplication):</strong> Removed 144 exact duplicate rows appended for 2025-04-05 (leaving 5,834 unique rows). Preserved the 214-interval telemetry outage (2025-03-16 14:00–2025-03-18 01:30) without interpolation.</li>
+          <li><strong>S05 (GPS Coordinate Update):</strong> Updated <code>stations_corrected.csv</code> from <code>39.57, -104.8957</code> to GPS mean <code>39.75395, -104.89569</code> (20.45 km offset); all weather values retained unchanged.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Deliberately Unadjusted Sensor Anomalies</h3>
+        <ul>
+          <li><strong>S02 Pressure (+6.15 hPa offset):</strong> Post-board-swap step (2025-03-21 17:20) excluded from summary (3,064 rows), never back-corrected into CSV series.</li>
+          <li><strong>S07 Wind Scaling (~0.254 peer ratio):</strong> Post-replacement anemometer (2025-03-26 18:30) excluded from summary (2,337 rows) without rescaling.</li>
+          <li><strong>S04 Rain &amp; Solar Heating:</strong> Funnel clog (673 rows) + cleaning flush (3 rows, 33.4 mm) excluded cleanly; April 7–11 heating bias excludes only 280 daytime rows (<code>GHI &gt; 300 W/m²</code>), retaining 440 nighttime/low-sun rows.</li>
+          <li><strong>Protection Against False Positives:</strong> Alpine extremes on S01 (709.43 hPa, 80.0 mm rain), 249 civil-twilight diffuse GHI rows (11–28 W/m² in [-7°, -2°)), and Mar 16–18 storm wind gusts pass without channel exclusion.</li>
+        </ul>
+      </div>
+    </div>
+
+    <footer>
+      <span>Ridgeline Schools Weather Network — Quality Control Report</span>
+      <span>Author: Sneha Tiwari</span>
+    </footer>
+  </section>
+
+  <section class="page">
+    <header>
+      <div>
+        <h1>Anomaly Diagnosis, Maintenance Context &amp; Climate Summary</h1>
+        <div class="subtitle">Quality-aware aggregations excluding CRITICAL / CHANNEL_INVALID intervals</div>
+      </div>
+      <div class="subtitle">Page 2 of 2</div>
+    </header>
+
+    <h2>3. Quality-Aware Climate Summary (<code>climate_summary.csv</code>)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Station</th>
+          <th class="num">Temp Mean (°C)</th>
+          <th class="num">Temp Min..Max</th>
+          <th class="num">RH Mean (%)</th>
+          <th class="num">Pressure Mean (hPa)</th>
+          <th class="num">Wind Mean / Max (km/h)</th>
+          <th class="num">Rain Total / 10m Max (mm)</th>
+          <th class="num">GHI Mean / Max (W/m²)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>S01</strong></td><td class="num">-3.62</td><td class="num">-18.7 .. 14.1</td><td class="num">59.50</td><td class="num">709.43</td><td class="num">14.51 / 60.4</td><td class="num">80.0 / 0.6</td><td class="num">226.44 / 1050</td></tr>
+        <tr><td><strong>S02</strong></td><td class="num">5.83</td><td class="num">-11.7 .. 27.6</td><td class="num">50.39</td><td class="num">829.03*</td><td class="num">8.87 / 49.5</td><td class="num">70.2 / 0.6</td><td class="num">210.39 / 989</td></tr>
+        <tr><td><strong>S03</strong></td><td class="num">6.22*</td><td class="num">-6.9 .. 26.5</td><td class="num">52.76</td><td class="num">841.83</td><td class="num">8.77 / 53.9</td><td class="num">54.8 / 1.0</td><td class="num">206.38 / 981</td></tr>
+        <tr><td><strong>S04</strong></td><td class="num">5.80*</td><td class="num">-7.4 .. 25.3</td><td class="num">45.89</td><td class="num">818.32</td><td class="num">9.61 / 41.7</td><td class="num">26.4* / 0.6</td><td class="num">215.96 / 1036</td></tr>
+        <tr><td><strong>S05</strong></td><td class="num">7.59</td><td class="num">-5.3 .. 27.1</td><td class="num">42.29*</td><td class="num">830.87</td><td class="num">8.98 / 41.3</td><td class="num">56.2 / 1.0</td><td class="num">212.12 / 987</td></tr>
+        <tr><td><strong>S06</strong></td><td class="num">4.87</td><td class="num">-9.7 .. 25.3</td><td class="num">49.31</td><td class="num">805.40</td><td class="num">11.03 / 61.3</td><td class="num">59.0 / 1.0</td><td class="num">222.83 / 1048</td></tr>
+        <tr><td><strong>S07</strong></td><td class="num">6.58</td><td class="num">-6.0 .. 26.7</td><td class="num">46.73</td><td class="num">842.18</td><td class="num">10.78* / 46.1</td><td class="num">48.0 / 1.2</td><td class="num">205.98 / 969</td></tr>
+        <tr><td><strong>S08</strong></td><td class="num">7.36</td><td class="num">-7.5 .. 26.6</td><td class="num">47.44</td><td class="num">851.50</td><td class="num">9.90 / 53.8</td><td class="num">53.0 / 0.6</td><td class="num">205.76 / 1028</td></tr>
+      </tbody>
+    </table>
+    <div class="subtitle" style="margin-bottom: 6px;">*Asterisked channels exclude confirmed CRITICAL/CHANNEL_INVALID rows; raw unadjusted values remain in <code>corrected_data/</code>.</div>
+
+    <h2>4. Corroborated Maintenance Events &amp; Unlogged Anomalies</h2>
+    <table>
+      <thead>
+        <tr><th>Date</th><th>Station</th><th>Correlated Flags</th><th>Volunteer Field Note Summary &amp; Analytical Finding</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>2025-03-10</td><td><strong>S05</strong></td><td><code>RH_OUT_OF_RANGE</code>, <code>RH_SATURATED_STUCK</code>, <code>RH_ABRUPT_JUMP</code></td><td>Humidity stuck at 99–105% Mar 7–11 during sunny weather (505 rows excluded; sharp drop 104%→7%).</td></tr>
+        <tr><td>2025-03-17</td><td><strong>S08</strong></td><td><code>MISSING_TIMESTAMP_GAP</code></td><td>Cellular data outage (214 intervals, 35.7 h) until SIM top-up; gap preserved without synthetic fill.</td></tr>
+        <tr><td>2025-03-21</td><td><strong>S02</strong></td><td><code>PRESSURE_STEP_JUMP</code>, <code>PRESSURE_CALIBRATION_BIAS</code></td><td>Pressure board swapped uncalibrated; sustained +6.15 hPa bias vs S03–S08 peer median (3,064 rows).</td></tr>
+        <tr><td>2025-03-24</td><td><strong>S06</strong></td><td><code>CLOCK_SHIFT_RECOVERABLE</code>, <code>DUPLICATE_TIMESTAMP_CONFLICT</code>, <code>GHI_NIGHTTIME_POSITIVE</code></td><td>Logger battery swap reset clock from UTC to local MDT (-6h); corroborated by GPS &amp; GHI phase.</td></tr>
+        <tr><td>2025-03-26</td><td><strong>S07</strong></td><td><code>WIND_SCALING_SHIFT</code></td><td>Replacement anemometer under-reads ~0.254× clean low-elevation peers (2,337 rows excluded).</td></tr>
+        <tr><td>2025-04-02</td><td><strong>S04</strong></td><td><code>RAIN_CLOG_SUSPECTED</code>, <code>RAIN_FLUSH_ARTIFACT</code></td><td>Funnel leaves/nest zeroed Mar 29–Apr 2 rain (673 rows); cleaning at 10:00 produced 33.4 mm flush spike (3 rows).</td></tr>
+        <tr><td>2025-04-05</td><td><strong>S08</strong></td><td><code>DUPLICATE_ROW_EXACT</code>, <code>TIMESTAMP_BACKWARD_JUMP</code></td><td>144 identical duplicate rows appended and safely deduplicated from normalized output.</td></tr>
+        <tr><td>Unlogged (271)</td><td><strong>S03, S04, S05, all</strong></td><td><code>TEMP_SPIKE_JUMP</code>, <code>SENSOR_FLATLINE</code>, <code>TEMP_SOLAR_HEATING_BIAS</code>, <code>META_COORD_MISMATCH</code></td><td>Detection operates independently of volunteer logs: caught S03 -40°C/+45°C spikes &amp; 6.5°C flatline, S04 progressive daytime heating drift, and S05 20.45 km metadata error. Three routine notes (S01 Mar 2/31, S04 Mar 15) remained benign.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>5. Operational Recommendations</h2>
+    <ul>
+      <li><strong>S02 &amp; S07 Hardware Calibration:</strong> Calibrate S02 replacement barometer and update logger multiplier/calibration factor for S07 replacement anemometer before re-enabling those channels for automated climate products.</li>
+      <li><strong>S03 &amp; S05 Sensor Inspection:</strong> Inspect S03 thermistor wiring/shield (intermittent extreme spikes and 480-interval 6.5°C lockups) and replace/re-condition S05 humidity element.</li>
+      <li><strong>S04 Radiation Shield &amp; S06 Clock Sync:</strong> Clean/replace yellowed S04 radiation shield showing progressive daytime overheating; enforce UTC synchronization on S06 logger RTC after power cycles.</li>
+      <li><strong>GPS Metadata &amp; NMEA Health:</strong> Permanently update S05 registry coordinates to <code>39.75395, -104.89569</code> and inspect S02 NMEA serial cable (30 checksum failures vs 1–8 elsewhere).</li>
+    </ul>
+
+    <footer>
+      <span>Schema Verified: flags.csv (16-col audit &amp; 7-col submission), climate_summary.csv, quality_report.md</span>
+      <span>Reproducible CLI: --input-dir / --output-dir</span>
+    </footer>
+  </section>
+</body>
+</html>
